@@ -14,11 +14,11 @@
 - **Gate:** inventory reviewed by repository owners (`docs/audits/ORG-INVENTORY.md`, `docs/audits/DEPENDENCY-GRAPH.md` — pending owner review).
 
 ## Phase 2 — Upstream baseline
-- [ ] Select upstream LLVM commit/tag.
-- [ ] Record LLVM version, required host tools and supported targets.
-- [ ] Run a clean upstream smoke build and selected tests.
-- [ ] Store baseline build time, peak RSS and disk footprint.
-- **Gate:** reproducible baseline artifact and report.
+- [x] Select upstream LLVM commit/tag.
+- [x] Record LLVM version, required host tools and supported targets.
+- [x] Run a clean upstream smoke build and selected tests.
+- [x] Store baseline build time, peak RSS and disk footprint.
+- **Gate:** reproducible baseline artifact and report (`docs/audits/UPSTREAM-BASELINE.md`; LLVM-core/X86 scope, host-contention caveats documented).
 
 ## Phase 3 — Fork and branch policy
 - [ ] Create `nrelab/llvm-project` from official upstream.

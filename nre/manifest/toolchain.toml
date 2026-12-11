@@ -7,7 +7,7 @@ channel = "experimental"
 repository = "https://github.com/llvm/llvm-project.git"
 branch = "main"
 # REQUIRED: replace with the exact reviewed 40-character upstream commit before a release.
-commit = "UNPINNED"
+commit = "b1658765ed70cf11a5bff9f0d797c30499ab71f9"
 sync_policy = "merge-upstream-into-nre-main"
 last_sync_utc = "UNSET"
 
