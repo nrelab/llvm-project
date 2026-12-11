@@ -7,11 +7,11 @@
 - **Gate:** maintainers and scope documented (`docs/GOVERNANCE.md`).
 
 ## Phase 1 — NRE repository inventory
-- [ ] Enumerate every repository in the NRE Lab organization.
-- [ ] Capture default branch, license, language, build system, CI and release state.
-- [ ] Identify canonical repositories for SIL, MemoBuild, Cognix and Rust projects.
-- [ ] Build dependency and ownership graph.
-- **Gate:** inventory reviewed by repository owners.
+- [x] Enumerate every repository in the NRE Lab organization.
+- [x] Capture default branch, license, language, build system, CI and release state.
+- [x] Identify canonical repositories for SIL, MemoBuild, Cognix and Rust projects.
+- [x] Build dependency and ownership graph.
+- **Gate:** inventory reviewed by repository owners (`docs/audits/ORG-INVENTORY.md`, `docs/audits/DEPENDENCY-GRAPH.md` — pending owner review).
 
 ## Phase 2 — Upstream baseline
 - [ ] Select upstream LLVM commit/tag.
