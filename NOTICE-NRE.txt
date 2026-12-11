@@ -1,0 +1,3 @@
+NRE LLVM is a downstream integration and distribution project based on the LLVM Project.
+LLVM is a project of the LLVM Foundation and its contributors. NRE Lab is not the LLVM Foundation.
+No endorsement by the LLVM Foundation is implied.

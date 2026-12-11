@@ -1,0 +1,54 @@
+schema_version = 1
+distribution_name = "NRE LLVM"
+distribution_id = "nrelab.llvm"
+channel = "experimental"
+
+[upstream]
+repository = "https://github.com/llvm/llvm-project.git"
+branch = "main"
+# REQUIRED: replace with the exact reviewed 40-character upstream commit before a release.
+commit = "UNPINNED"
+sync_policy = "merge-upstream-into-nre-main"
+last_sync_utc = "UNSET"
+
+[downstream]
+repository = "https://github.com/nrelab/llvm-project"
+default_branch = "nre/main"
+patch_directory = "patches"
+owned_directory = "nre"
+
+[build]
+generator = "Ninja"
+build_type = "Release"
+assertions = true
+ccache = true
+lto = "off"
+targets = ["X86"]
+projects = ["clang", "clang-tools-extra", "lld", "lldb", "mlir"]
+runtimes = ["compiler-rt", "libcxx", "libcxxabi", "libunwind"]
+
+[components]
+llvm = "upstream"
+clang = "upstream"
+clang_tools_extra = "upstream"
+lld = "upstream"
+lldb = "upstream"
+mlir = "upstream"
+compiler_rt = "upstream"
+libc = "upstream"
+libcxx = "upstream"
+libcxxabi = "upstream"
+libunwind = "upstream"
+openmp = "upstream"
+flang = "upstream"
+polly = "upstream"
+bolt = "upstream"
+nre_toolchain = "planned"
+nre_profiler = "planned"
+nre_compiler_api = "planned"
+
+[release]
+version = "0.1.0-dev"
+llvm_version_policy = "track-pinned-upstream"
+sbom_required = true
+provenance_required = true

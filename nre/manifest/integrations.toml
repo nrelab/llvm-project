@@ -1,0 +1,36 @@
+schema_version = 1
+
+# Status values: planned, investigating, prototype, supported, deprecated, blocked.
+# Change to supported only after contract tests pass in CI.
+
+[[integration]]
+id = "sil"
+repository = "https://github.com/nrelab/SIL"
+status = "investigating"
+boundary = "NRE policy and semantic-integrity service; optional Clang/LLVM analysis adapters"
+owner = "TBD"
+contract = "docs/integrations/SIL.md"
+
+[[integration]]
+id = "memobuild"
+repository = "https://github.com/xeondesk/MemoBuild"
+status = "planned"
+boundary = "Build orchestration, compiler discovery, build events and artifact metadata"
+owner = "TBD"
+contract = "docs/integrations/MemoBuild.md"
+
+[[integration]]
+id = "cognix"
+repository = "TBD"
+status = "planned"
+boundary = "Editor/LSP/debugger/toolchain discovery integration"
+owner = "TBD"
+contract = "docs/integrations/Cognix.md"
+
+[[integration]]
+id = "rust-projects"
+repository = "TBD"
+status = "planned"
+boundary = "Rust toolchain interoperability, LLVM backend compatibility and diagnostics"
+owner = "TBD"
+contract = "docs/integrations/Rust.md"

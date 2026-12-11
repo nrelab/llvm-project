@@ -1,0 +1,3 @@
+NRE-authored files in this repository are intended to be licensed under the Apache License, Version 2.0, unless a file states otherwise.
+
+This notice does not change the license of upstream LLVM-project files. LLVM-project components are generally distributed under Apache License 2.0 with LLVM Exceptions and retain their own copyright and license notices. Preserve all upstream notices and third-party license files. Perform a component-by-component license review before redistributing a combined binary or source release.

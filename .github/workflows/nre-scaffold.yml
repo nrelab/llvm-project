@@ -1,0 +1,24 @@
+name: NRE scaffold validation
+
+on:
+  pull_request:
+  push:
+    branches: [ "nre/main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Validate scaffold
+        run: bash scripts/check-scaffold.sh
+      - name: Rust tests
+        working-directory: nre/rust
+        run: cargo test --workspace

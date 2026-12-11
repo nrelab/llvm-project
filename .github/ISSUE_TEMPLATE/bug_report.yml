@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a reproducible NRE LLVM issue
+body:
+  - type: input
+    id: upstream_sha
+    attributes:
+      label: Upstream LLVM commit SHA
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS, architecture and toolchain
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps and exact commands
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

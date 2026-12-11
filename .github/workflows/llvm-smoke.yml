@@ -1,0 +1,33 @@
+name: LLVM smoke build
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "llvm/**"
+      - "clang/**"
+      - "lld/**"
+      - "nre/**"
+      - "CMakePresets.json"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: lukka/get-cmake@latest
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build ccache
+      - name: Configure
+        run: cmake --preset nre-smoke
+      - name: Build
+        run: cmake --build --preset nre-smoke

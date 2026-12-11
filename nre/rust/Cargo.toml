@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/nre-build-protocol",
+  "crates/nre-toolchain",
+]
+default-members = [
+  "crates/nre-build-protocol",
+  "crates/nre-toolchain",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/nrelab/llvm-project"
+rust-version = "1.75"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = "warn"
+pedantic = "warn"

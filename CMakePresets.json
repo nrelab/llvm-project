@@ -1,0 +1,41 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "nre-smoke",
+      "displayName": "NRE LLVM smoke build",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/nre-smoke",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "LLVM_ENABLE_PROJECTS": "clang;lld",
+        "LLVM_TARGETS_TO_BUILD": "X86",
+        "LLVM_ENABLE_ASSERTIONS": "ON",
+        "LLVM_CCACHE_BUILD": "ON"
+      }
+    },
+    {
+      "name": "nre-integration",
+      "displayName": "NRE integration build",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/nre-integration",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "LLVM_ENABLE_PROJECTS": "clang;clang-tools-extra;lld;lldb;mlir",
+        "LLVM_ENABLE_RUNTIMES": "compiler-rt;libcxx;libcxxabi;libunwind",
+        "LLVM_TARGETS_TO_BUILD": "X86;AArch64;WebAssembly",
+        "LLVM_ENABLE_ASSERTIONS": "ON",
+        "LLVM_CCACHE_BUILD": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "nre-smoke", "configurePreset": "nre-smoke", "jobs": 4 },
+    { "name": "nre-integration", "configurePreset": "nre-integration", "jobs": 4 }
+  ]
+}
