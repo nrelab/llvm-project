@@ -1,10 +1,10 @@
 # NRE LLVM — Implementation Plan (Phases 0–20)
 
 ## Phase 0 — Governance and scope
-- [ ] Confirm project owner, maintainers and decision process.
-- [ ] Approve upstream-first and downstream-patch policy.
-- [ ] Define initial supported platforms and release channels.
-- **Gate:** maintainers and scope documented.
+- [x] Confirm project owner, maintainers and decision process.
+- [x] Approve upstream-first and downstream-patch policy.
+- [x] Define initial supported platforms and release channels.
+- **Gate:** maintainers and scope documented (`docs/GOVERNANCE.md`).
 
 ## Phase 1 — NRE repository inventory
 - [ ] Enumerate every repository in the NRE Lab organization.

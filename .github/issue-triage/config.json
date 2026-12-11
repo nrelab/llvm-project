@@ -13,9 +13,9 @@
   },
 
   "triage_team": {
-    "enabled": false,
-    "members": [],
-    "note": "Populated after Phase 0 (governance) confirms maintainers. Phase 0 is tracked in issue #1."
+    "enabled": true,
+    "members": ["xeondesk", "khulnasoft-bot"],
+    "note": "Maintainers per docs/GOVERNANCE.md (Phase 0, issue #1)."
   },
 
   "template_labels": {
@@ -150,9 +150,9 @@
   },
 
   "stale": {
-    "enabled": false,
+    "enabled": true,
     "days": 90,
     "comment_before_close": true,
-    "note": "Disabled until Phase 0 defines support/response expectations."
+    "note": "Response expectations per docs/GOVERNANCE.md: new issues triaged within 5 business days; 90-day stale window applies only to issues with no maintainer activity."
   }
 }

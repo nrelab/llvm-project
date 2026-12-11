@@ -49,6 +49,11 @@ cmake --build build/nre-dev --target check-llvm check-clang check-lld
 
 Start with one host target and a small project set. Expand only after baseline build time, peak memory, disk use and test coverage are recorded.
 
+## Governance
+
+Ownership, maintainers, decision process, supported platforms and release
+channels are defined in `docs/GOVERNANCE.md`.
+
 ## Important
 
 - Do not use `LLVM_ENABLE_PROJECTS=all` as the default CI configuration.
