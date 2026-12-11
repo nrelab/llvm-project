@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "repo": "nrelab/llvm-project",
+  "description": "Issue triage policy for nrelab/llvm-project, consumed by the issue-triage GitHub Actions workflow. All labels referenced here already exist in the repository; the workflow should not invent new ones.",
+
+  "on": {
+    "issues": {
+      "opened": true,
+      "reopened": true,
+      "edited": false,
+      "labeled": false
+    }
+  },
+
+  "triage_team": {
+    "enabled": false,
+    "members": [],
+    "note": "Populated after Phase 0 (governance) confirms maintainers. Phase 0 is tracked in issue #1."
+  },
+
+  "template_labels": {
+    "bug_report.yml": ["bug"],
+    "note": "Map issue-template filenames to labels applied on creation."
+  },
+
+  "auto_label": {
+    "enabled": true,
+    "case_insensitive": true,
+    "match_fields": ["title", "body"],
+    "default_match": "word",
+    "rules": [
+      {
+        "name": "security",
+        "any_of": ["security", "vulnerability", "CVE", "exploit", "SBOM", "provenance", "secret", "credential"],
+        "add_labels": ["security"],
+        "warn_comment": "If this report contains exploit details or sensitive information, please follow the private disclosure process in docs/SECURITY.md instead of discussing it publicly."
+      },
+      {
+        "name": "upstream sync",
+        "any_of": ["upstream", "llvm-project", "sync", "rebase", "upstream SHA", "baseline"],
+        "add_labels": ["upstream"]
+      },
+      {
+        "name": "build system",
+        "any_of": ["cmake", "ninja", "preset", "build profile", "parallelism", "build time"],
+        "add_labels": ["build"]
+      },
+      {
+        "name": "llvm core",
+        "any_of": ["LLVMContext", "llvm-config", "LLVMPass", "selectiondag", "IR", "llvm/lib"],
+        "add_labels": ["llvm-core"]
+      },
+      {
+        "name": "clang",
+        "any_of": ["clang", "clangd", "clang++", "compilation database", "compile_commands", "diagnostic", "LSP", "static-analysis", "static analysis"],
+        "add_labels": ["clang"]
+      },
+      {
+        "name": "lld",
+        "any_of": ["lld", "ld.lld", "linker", "linking"],
+        "add_labels": ["lld"],
+        "match": "word"
+      },
+      {
+        "name": "lldb",
+        "any_of": ["lldb", "debugger", "breakpoint", "attach", "symbolication", "symbolication", "debug info", "debug-info"],
+        "add_labels": ["lldb"]
+      },
+      {
+        "name": "runtimes",
+        "any_of": ["compiler-rt", "libc++", "libcxx", "libcxxabi", "libunwind", "runtime library", "ABI"],
+        "add_labels": ["runtimes"]
+      },
+      {
+        "name": "mlir",
+        "any_of": ["mlir", "MLIR", "dialect", "pass pipeline", "ODS"],
+        "add_labels": ["mlir"]
+      },
+      {
+        "name": "toolchain discovery",
+        "any_of": ["toolchain", "discovery", "compiler discovery", "capability metadata", "machine-readable"],
+        "add_labels": ["toolchain"]
+      },
+      {
+        "name": "build protocol",
+        "any_of": ["protocol", "event schema", "build event", "serialization", "backward compat", "diagnostic adapter"],
+        "add_labels": ["protocol"]
+      },
+      {
+        "name": "memo-build",
+        "any_of": ["memobuild", "memo-build", "orchestration", "build cache", "incremental build"],
+        "add_labels": ["memo-build"]
+      },
+      {
+        "name": "cognix",
+        "any_of": ["cognix", "IDE", "editor", "workspace indexing", "clangd provider"],
+        "add_labels": ["cognix"]
+      },
+      {
+        "name": "sil",
+        "any_of": ["SIL", "semantic policy", "evidence adapter", "source privacy", "no-network"],
+        "add_labels": ["sil"],
+        "match": "word"
+      },
+      {
+        "name": "rust ecosystem",
+        "any_of": ["rust", "rustc", "cargo", "target triple", "sanitizer", "rustup"],
+        "add_labels": ["rust"],
+        "match": "word"
+      },
+      {
+        "name": "performance",
+        "any_of": ["performance", "benchmark", "ThinLTO", "Full LTO", "PGO", "BOLT", "ccache", "sccache", "peak RSS", "artifact size"],
+        "add_labels": ["performance"]
+      },
+      {
+        "name": "packaging",
+        "any_of": ["package", "packaging", "install", "upgrade", "uninstall", "distribution", "checksum", "CMake export"],
+        "add_labels": ["packaging"]
+      },
+      {
+        "name": "release",
+        "any_of": ["release", "version", "tag", "changelog", "compatibility matrix", "support policy"],
+        "add_labels": ["release"]
+      },
+      {
+        "name": "scaffold",
+        "any_of": ["scaffold", "nre/", "manifest", "check-scaffold", "CMakePresets"],
+        "add_labels": ["scaffold"]
+      },
+      {
+        "name": "inventory",
+        "any_of": ["inventory", "repository audit", "org repo", "ownership graph"],
+        "add_labels": ["inventory"]
+      },
+      {
+        "name": "governance",
+        "any_of": ["governance", "maintainer", "decision process", "policy", "scope"],
+        "add_labels": ["governance"]
+      }
+    ]
+  },
+
+  "epic_policy": {
+    "epic_label": "epic",
+    "task_label": "task",
+    "phase_label_prefix": "phase-",
+    "require_sub_issues_for_tasks": true,
+    "note": "Issues labeled 'epic' are PLAN.md phase parents; their checklist items live as sub-issues labeled 'task'. Do not close an epic while open sub-issues remain."
+  },
+
+  "stale": {
+    "enabled": false,
+    "days": 90,
+    "comment_before_close": true,
+    "note": "Disabled until Phase 0 defines support/response expectations."
+  }
+}
